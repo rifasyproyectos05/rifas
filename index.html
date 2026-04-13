@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rifa Moto Bera — Yelson Quintana</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --acc: #e8a020;
+      --dark: #0d1b2a;
+      --blue: #1a3a5c;
+      --red: #e63946;
+      --green: #1b8a5a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #080f16;
+      color: #fff;
+      min-height: 100vh;
+    }
+
+    .hero {
+      background: var(--dark);
+      padding: 56px 24px 40px;
+      text-align: center;
+      border-bottom: 4px solid var(--acc);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: repeating-linear-gradient(45deg, transparent, transparent 50px, rgba(232, 160, 32, .015) 50px, rgba(232, 160, 32, .015) 100px);
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--acc);
+      color: var(--dark);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 6px 20px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .htitle {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(56px, 14vw, 100px);
+      color: #fff;
+      line-height: .88;
+      letter-spacing: 4px;
+      position: relative;
+    }
+
+    .htitle span {
+      color: var(--acc);
+    }
+
+    .hsub {
+      font-size: 12px;
+      color: rgba(255, 255, 255, .45);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-top: 12px;
+      position: relative;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      padding: 24px 20px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .ic {
+      background: var(--blue);
+      border: 1px solid rgba(232, 160, 32, .2);
+      border-radius: 12px;
+      padding: 15px 12px;
+      text-align: center;
+    }
+
+    .ic .lbl {
+      font-size: 10px;
+      color: var(--acc);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .ic .val {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .ic .val.big {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 26px;
+      color: var(--acc);
+    }
+
+    .resp-box {
+      background: #111a24;
+      border-radius: 12px;
+      padding: 13px 17px;
+      max-width: 660px;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      border: 1px solid #1e2d3d;
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(232, 160, 32, .1);
+      color: var(--acc);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .rname {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .rrole {
+      font-size: 12px;
+      color: rgba(255, 255, 255, .35);
+    }
+
+    .abono-box {
+      background: var(--blue);
+      border: 1px solid rgba(232, 160, 32, .2);
+      border-radius: 12px;
+      padding: 15px 18px;
+      max-width: 660px;
+      margin: 0 auto 18px;
+    }
+
+    .abono-t {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--acc);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .abono-d {
+      font-size: 13px;
+      color: rgba(255, 255, 255, .6);
+      line-height: 1.6;
+    }
+
+    .stitle {
+      text-align: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      letter-spacing: 4px;
+      color: var(--acc);
+      padding: 22px 20px 12px;
+    }
+
+    .prizes {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 0 20px 20px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .pc {
+      background: var(--dark);
+      border: 1px solid rgba(232, 160, 32, .15);
+      border-left: 5px solid var(--acc);
+      border-radius: 12px;
+      padding: 17px 20px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .pn {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 38px;
+      color: var(--acc);
+      line-height: 1;
+      min-width: 30px;
+      text-align: center;
+    }
+
+    .pamount {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 26px;
+      color: var(--acc);
+      letter-spacing: 1px;
+    }
+
+    .pdesc {
+      font-size: 12px;
+      color: rgba(255, 255, 255, .44);
+      margin-top: 2px;
+    }
+
+    .counter-bar {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      padding: 0 20px 10px;
+      max-width: 700px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+    }
+
+    .cpill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 20px;
+    }
+
+    .cpill.fm {
+      background: rgba(232, 160, 32, .1);
+      color: var(--acc);
+    }
+
+    .cpill.sc {
+      background: rgba(230, 57, 70, .12);
+      color: var(--red);
+    }
+
+    .sync-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      justify-content: center;
+      max-width: 700px;
+      margin: 0 auto 10px;
+    }
+
+    .sync-badge.ok {
+      color: #1b8a5a;
+      background: rgba(27, 138, 90, .1);
+    }
+
+    .sync-badge.err {
+      color: var(--red);
+      background: rgba(230, 57, 70, .1);
+    }
+
+    .sync-badge.loading {
+      color: #666;
+      background: rgba(255, 255, 255, .04);
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    .sync-badge.ok .sync-dot {
+      background: #1b8a5a;
+    }
+
+    .sync-badge.err .sync-dot {
+      background: var(--red);
+    }
+
+    .sync-badge.loading .sync-dot {
+      background: #444;
+    }
+
+    .tabla-wrap {
+      padding: 0 20px 26px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .legend {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .leg-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, .5);
+    }
+
+    .leg-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+    }
+
+    .num-hint {
+      font-size: 11px;
+      color: rgba(255, 255, 255, .3);
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .tgrid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 4px;
+    }
+
+    .nc {
+      border-radius: 6px;
+      text-align: center;
+      padding: 9px 2px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      cursor: default;
+      border: 1px solid rgba(232, 160, 32, .15);
+      background: var(--blue);
+      transition: background .15s;
+      user-select: none;
+    }
+
+    .nc.sold {
+      background: var(--red);
+      color: rgba(255, 255, 255, .4);
+      text-decoration: line-through;
+      border-color: #b02a33;
+      cursor: not-allowed;
+    }
+
+    .nc.am {
+      cursor: pointer;
+    }
+
+    .nc.am:not(.sold):hover {
+      background: rgba(232, 160, 32, .2);
+    }
+
+    .nc.am.sold {
+      cursor: pointer;
+    }
+
+    .nc.am.sold:hover {
+      background: #b02a33;
+      text-decoration: none;
+    }
+
+    .sbar {
+      padding: 13px 18px;
+      text-align: center;
+      font-size: 13px;
+      color: rgba(255, 255, 255, .55);
+      background: var(--blue);
+      max-width: 660px;
+      margin: 0 auto 18px;
+      border-radius: 10px;
+      border: 1px solid rgba(232, 160, 32, .12);
+    }
+
+    .sbar span {
+      font-weight: 700;
+      color: var(--acc);
+    }
+
+    .pago-sec {
+      padding: 0 20px 16px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .pbtn {
+      width: 100%;
+      padding: 17px;
+      border: none;
+      border-radius: 12px;
+      background: var(--acc);
+      color: var(--dark);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: opacity .2s;
+    }
+
+    .pbtn:hover {
+      opacity: .88;
+    }
+
+    .pmodal {
+      display: none;
+      background: #111a24;
+      border: 1px solid #1e2d3d;
+      border-radius: 14px;
+      margin-top: 12px;
+      overflow: hidden;
+    }
+
+    .pmodal.open {
+      display: block;
+    }
+
+    .ph {
+      padding: 14px 20px;
+      background: var(--blue);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--acc);
+    }
+
+    .metodo {
+      border-bottom: 1px solid #1a2535;
+      padding: 15px 18px;
+    }
+
+    .metodo:last-child {
+      border-bottom: none;
+    }
+
+    .mname {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .micon {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 900;
+    }
+
+    .in {
+      background: #6b0f9c;
+      color: #fff;
+    }
+
+    .ib {
+      background: #e8321c;
+      color: #fff;
+    }
+
+    .npago {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: #080f16;
+      border: 1px solid #1e2d3d;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 5px;
+    }
+
+    .npago .nt {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      flex: 1;
+      letter-spacing: 1px;
+    }
+
+    .cbtn {
+      background: #111a24;
+      border: 1px solid #2a3a4d;
+      color: #777;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      letter-spacing: 1px;
+      white-space: nowrap;
+      transition: all .2s;
+    }
+
+    .cbtn:hover {
+      background: #1a2535;
+      color: #fff;
+    }
+
+    .cbtn.ok {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+
+    .mhint {
+      font-size: 11px;
+      color: rgba(255, 255, 255, .3);
+    }
+
+    .wabtn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 14px;
+      background: #128c45;
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      margin-top: 14px;
+      transition: opacity .2s;
+    }
+
+    .wabtn:hover {
+      opacity: .88;
+    }
+
+    .wacircle {
+      width: 20px;
+      height: 20px;
+      background: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .wanote {
+      font-size: 11px;
+      color: rgba(255, 255, 255, .32);
+      text-align: center;
+      margin-top: 10px;
+      line-height: 1.7;
+    }
+
+    .admin-bar {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 0 20px 36px;
+    }
+
+    .atoggle {
+      width: 100%;
+      padding: 11px;
+      background: transparent;
+      border: 1px solid #1a2535;
+      color: #2a3a4d;
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all .2s;
+    }
+
+    .atoggle:hover {
+      border-color: #2a3a4d;
+      color: #555;
+    }
+
+    .apanel {
+      display: none;
+      margin-top: 10px;
+      background: #0d1520;
+      border: 1px solid #1a2535;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .apanel.open {
+      display: block;
+    }
+
+    .apanel-hdr {
+      background: #111a24;
+      padding: 12px 16px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #3a4a5d;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .alogin {
+      padding: 14px 16px;
+      display: flex;
+      gap: 9px;
+    }
+
+    .alogin input {
+      flex: 1;
+      padding: 9px 13px;
+      background: #080f16;
+      border: 1px solid #1a2535;
+      border-radius: 8px;
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .alogin input:focus {
+      border-color: #2a3a4d;
+    }
+
+    .alogin button {
+      padding: 9px 18px;
+      background: #111a24;
+      border: 1px solid #2a3a4d;
+      color: #777;
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all .2s;
+    }
+
+    .alogin button:hover {
+      background: #1a2535;
+      color: #fff;
+    }
+
+    .aerr {
+      color: var(--red);
+      font-size: 12px;
+      padding: 0 16px 12px;
+    }
+
+    .alogged {
+      padding: 14px 16px;
+    }
+
+    .ainfo {
+      font-size: 12px;
+      color: rgba(255, 255, 255, .35);
+      margin-bottom: 10px;
+      line-height: 1.7;
+    }
+
+    .ainfo span {
+      color: rgba(232, 160, 32, .7);
+      font-weight: 700;
+    }
+
+    .arow {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .abtn {
+      padding: 8px 14px;
+      background: #111a24;
+      border: 1px solid #1a2535;
+      color: #555;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .2s;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .abtn.danger {
+      border-color: rgba(230, 57, 70, .2);
+      color: rgba(230, 57, 70, .5);
+    }
+
+    .abtn.danger:hover {
+      background: rgba(230, 57, 70, .08);
+      color: var(--red);
+      border-color: var(--red);
+    }
+
+    .alout {
+      background: transparent;
+      border: none;
+      color: #1e2d3d;
+      font-size: 11px;
+      cursor: pointer;
+      margin-left: auto;
+      padding: 8px 0;
+      transition: color .2s;
+    }
+
+    .alout:hover {
+      color: #555;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 26px 20px;
+      font-size: 11px;
+      color: rgba(255, 255, 255, .12);
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="hero">
+    <div class="tag">Sorteo 1 de Julio 2026</div>
+    <div class="htitle">MOTO<br><span>BERA</span></div>
+    <div class="hsub">100 Boletas — Chontico Noche</div>
+  </div>
+
+  <div class="info-grid">
+    <div class="ic">
+      <div class="lbl">Valor boleta</div>
+      <div class="val big">$100.000</div>
+    </div>
+    <div class="ic">
+      <div class="lbl">Fecha sorteo</div>
+      <div class="val" style="font-size:13px">1 Jul<br>2026</div>
+    </div>
+    <div class="ic">
+      <div class="lbl">Boletas</div>
+      <div class="val big">100</div>
+    </div>
+    <div class="ic">
+      <div class="lbl">Juega con</div>
+      <div class="val" style="font-size:13px">Chontico<br>Noche</div>
+    </div>
+  </div>
+
+  <div class="resp-box">
+    <div class="avatar">YQ</div>
+    <div>
+      <div class="rname">Yelson Quintana</div>
+      <div class="rrole">Responsable</div>
+    </div>
+  </div>
+
+  <div class="abono-box">
+    <div class="abono-t">Abonos semanales disponibles</div>
+    <div class="abono-d">Puedes apartar tu número con abonos semanales. Coordina con Yelson Quintana. La boleta se
+      confirma al completar $100.000.</div>
+  </div>
+
+  <div class="stitle">Premio</div>
+  <div class="prizes">
+    <div class="pc">
+      <div class="pn">1</div>
+      <div>
+        <div class="pamount">Moto Bera</div>
+        <div class="pdesc">El ganador se lleva la moto completa</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stitle" style="font-size:20px">Tabla de números</div>
+  <div class="counter-bar">
+    <div class="cpill fm" id="c-free">Disponibles: 100</div>
+    <div class="cpill sc" id="c-sold">Vendidos: 0</div>
+  </div>
+  <div id="sync-bar" class="sync-badge loading">
+    <div class="sync-dot"></div><span>Conectando...</span>
+  </div>
+  <div class="tabla-wrap">
+    <div class="legend">
+      <div class="leg-item">
+        <div class="leg-dot" style="background:var(--blue);border:1px solid rgba(232,160,32,.25)"></div>Disponible
+      </div>
+      <div class="leg-item">
+        <div class="leg-dot" style="background:var(--red)"></div>Vendido
+      </div>
+    </div>
+    <p class="num-hint" id="hint">Cargando números...</p>
+    <div class="tgrid" id="tgrid"></div>
+  </div>
+
+  <div class="sbar">Sorteo: <span>1 de Julio de 2026</span> &nbsp;·&nbsp; Juega con <span>Chontico Noche</span></div>
+
+  <div class="pago-sec">
+    <button class="pbtn" onclick="togglePago()">Quiero mi boleta — Ver medios de pago</button>
+    <div id="pmodal" class="pmodal">
+      <div class="ph">Medios de pago</div>
+      <div class="metodo">
+        <div class="mname"><span class="micon in">N</span>Nequi</div>
+        <div class="npago"><span class="nt">313 619 1512</span><button class="cbtn"
+            onclick="copiar(this,'3136191512')">Copiar</button></div>
+        <div class="mhint">A nombre de Yelson Quintana</div>
+      </div>
+      <div class="metodo">
+        <div class="mname"><span class="micon ib" style="font-size:9px">BC</span>Bancolombia</div>
+        <div class="npago"><span class="nt">838 000 003 63</span><button class="cbtn"
+            onclick="copiar(this,'83800000363')">Copiar</button></div>
+        <div class="mhint">Concepto: "Rifa Moto Bera"</div>
+      </div>
+      <div class="metodo" style="padding-bottom:18px">
+        <a class="wabtn"
+          href="https://wa.me/573165241822?text=Hola%20Yelson%2C%20quiero%20comprar%20mi%20boleta%20de%20la%20Rifa%20Moto%20Bera.%20Te%20adjunto%20captura%20del%20pago."
+          target="_blank">
+          <div class="wacircle"><svg width="12" height="12" viewBox="0 0 24 24" fill="#128c45">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+            </svg></div>
+          Enviar captura de pago por WhatsApp y enviar número elegido por favor
+        </a>
+        <div class="wanote">Envía la captura a <strong style="color:#ccc">Yelson Quintana</strong> — WhatsApp <strong
+            style="color:#ccc">316 524 1822</strong><br>Indica el número que deseas comprar</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-bar">
+    <button class="atoggle" onclick="document.getElementById('apanel').classList.toggle('open')">Panel Admin</button>
+    <div id="apanel" class="apanel">
+      <div class="apanel-hdr">Acceso administrador</div>
+      <div id="alogin-wrap">
+        <div class="alogin">
+          <input type="password" id="pw" placeholder="Contraseña" onkeydown="if(event.key==='Enter')doLogin()">
+          <button onclick="doLogin()">Entrar</button>
+        </div>
+        <div class="aerr" id="aerr"></div>
+      </div>
+      <div id="alogged" class="alogged" style="display:none">
+        <div class="ainfo">Modo admin activo — Toca cualquier número para <span>marcarlo vendido o liberarlo</span>. Los
+          cambios se sincronizan en tiempo real para todos los dispositivos.</div>
+        <div class="arow">
+          <button class="abtn danger" onclick="resetAll()">Resetear todos</button>
+          <button class="alout" onclick="doLogout()">Cerrar sesión</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">Rifa Moto Bera &nbsp;·&nbsp; Juega con Chontico Noche &nbsp;·&nbsp; Solo mayores de edad</div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getFirestore, doc, onSnapshot, setDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    const app = initializeApp({
+      apiKey: "AIzaSyAM1JHa8qj9j93wArXwpm5t0Qk2Ts7Orls",
+      authDomain: "rifas-2026-4569f.firebaseapp.com",
+      projectId: "rifas-2026-4569f",
+      storageBucket: "rifas-2026-4569f.firebasestorage.app",
+      messagingSenderId: "16922146482",
+      appId: "1:16922146482:web:e8ab55b55c953aafc6fbab"
+    });
+    const db = getFirestore(app);
+
+    const PASS = 'rifasadmin1234';
+    let isAdmin = false;
+    let soldState = {};
+
+    function syncStatus(status, msg) {
+      const el = document.getElementById('sync-bar');
+      el.className = 'sync-badge ' + status;
+      el.innerHTML = '<div class="sync-dot"></div><span>' + msg + '</span>';
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById('tgrid');
+      grid.innerHTML = '';
+      let soldC = 0;
+      for (let i = 0; i < 100; i++) {
+        const n = String(i).padStart(2, '0');
+        const isSold = !!soldState[n];
+        if (isSold) soldC++;
+        const el = document.createElement('div');
+        el.className = 'nc' + (isSold ? ' sold' : '') + (isAdmin ? ' am' : '');
+        el.textContent = n;
+        el.title = isSold ? (isAdmin ? 'Clic para liberar el número ' + n : 'Número ' + n + ' — vendido') : (isAdmin ? 'Clic para marcar vendido el número ' + n : 'Número ' + n + ' — disponible');
+        if (isAdmin) el.onclick = () => toggleNum(n);
+        grid.appendChild(el);
+      }
+      document.getElementById('c-free').textContent = 'Disponibles: ' + (100 - soldC);
+      document.getElementById('c-sold').textContent = 'Vendidos: ' + soldC;
+      const hint = document.getElementById('hint');
+      if (isAdmin) {
+        hint.textContent = 'Modo admin — toca un número para marcarlo vendido o liberarlo';
+        hint.style.color = 'rgba(232,160,32,.5)';
+      } else {
+        hint.textContent = 'Los números en rojo ya están vendidos';
+        hint.style.color = 'rgba(255,255,255,.3)';
+      }
+    }
+
+    async function toggleNum(n) {
+      if (!isAdmin) return;
+      const next = Object.assign({}, soldState);
+      if (next[n]) delete next[n]; else next[n] = true;
+      try { await setDoc(doc(db, 'rifas', 'moto'), { sold: next }); }
+      catch (e) { syncStatus('err', 'Error al guardar — revisa tu conexión'); }
+    }
+
+    async function resetAll() {
+      if (!confirm('¿Seguro que quieres liberar TODOS los números?')) return;
+      try { await setDoc(doc(db, 'rifas', 'moto'), { sold: {} }); }
+      catch (e) { syncStatus('err', 'Error al resetear'); }
+    }
+
+    onSnapshot(doc(db, 'rifas', 'moto'),
+      snap => {
+        soldState = snap.exists() ? (snap.data().sold || {}) : {};
+        syncStatus('ok', 'Sincronizado en tiempo real');
+        renderGrid();
+      },
+      () => {
+        syncStatus('err', 'Sin conexión a la base de datos');
+        renderGrid();
+      }
+    );
+
+    window.togglePago = () => {
+      const el = document.getElementById('pmodal');
+      el.classList.toggle('open');
+      el.previousElementSibling.textContent = el.classList.contains('open') ? 'Ocultar medios de pago' : 'Quiero mi boleta — Ver medios de pago';
+    };
+    window.copiar = (btn, num) => {
+      navigator.clipboard.writeText(num).then(() => {
+        btn.textContent = 'Copiado!'; btn.classList.add('ok');
+        setTimeout(() => { btn.textContent = 'Copiar'; btn.classList.remove('ok'); }, 2000);
+      });
+    };
+    window.doLogin = () => {
+      const pw = document.getElementById('pw').value;
+      document.getElementById('pw').value = '';
+      if (pw === PASS) {
+        isAdmin = true;
+        document.getElementById('alogin-wrap').style.display = 'none';
+        document.getElementById('alogged').style.display = 'block';
+        document.getElementById('aerr').textContent = '';
+        renderGrid();
+      } else {
+        document.getElementById('aerr').textContent = 'Contraseña incorrecta';
+      }
+    };
+    window.doLogout = () => {
+      isAdmin = false;
+      document.getElementById('alogin-wrap').style.display = 'block';
+      document.getElementById('alogged').style.display = 'none';
+      renderGrid();
+    };
+    window.resetAll = resetAll;
+  </script>
+</body>
+
+</html>
